@@ -36,7 +36,7 @@ export default function Navbar() {
           : "bg-transparent"
           }`}
       >
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 md:px-8 h-14 sm:h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
 
           {/* Logo */}
           <Link
@@ -44,20 +44,20 @@ export default function Navbar() {
             className="flex items-center group"
             aria-label="Alan Joy Wilson — home"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 relative rounded-full overflow-hidden border-2 border-ink-200 group-hover:border-ink-400 transition-colors duration-200 shadow-sm">
+            <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-ink-200 group-hover:border-ink-400 transition-colors duration-200 shadow-sm flex-shrink-0">
               <Image
                 src={getAssetPath("/images/logo.jpg")}
                 alt="Alan Logo"
-                width={50}
-                height={50}
-                className="object-cover"
+                width={40}
+                height={40}
+                className="w-full h-full object-cover"
                 priority
               />
             </div>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8 lg:gap-14 ml-auto" aria-label="Primary navigation">
+          <nav className="hidden md:flex items-center gap-8 lg:gap-12 ml-auto" aria-label="Primary navigation">
             {navLinks.map((link) => (
               <Link key={link.name} href={link.href} className="nav-link">
                 {link.name}
