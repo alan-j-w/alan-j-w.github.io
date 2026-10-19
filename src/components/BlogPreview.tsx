@@ -21,11 +21,11 @@ const blogPosts = [
 
 export default function BlogPreview() {
   return (
-    <section className="bg-white border-t border-ink-100">
+    <section className="bg-white border-t border-ink-100 overflow-hidden">
       <div className="section-container">
 
         {/* Section label */}
-        <ScrollReveal>
+        <ScrollReveal variant="fade-up">
           <p className="section-label">
             <span className="font-mono">04</span>
             <span className="w-6 h-px bg-ink-300" />
@@ -33,7 +33,7 @@ export default function BlogPreview() {
           </p>
         </ScrollReveal>
 
-        <ScrollReveal delay={60}>
+        <ScrollReveal variant="fade-up" delay={60}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-16 gap-3 sm:gap-4">
             <h2 className="text-heading">
               Technical writing.
@@ -54,7 +54,7 @@ export default function BlogPreview() {
         {/* Article list */}
         <div className="border-t border-ink-100">
           {blogPosts.map((post, i) => (
-            <ScrollReveal key={post.id} delay={i * 60}>
+            <ScrollReveal key={post.id} variant="fade-up" delay={100 + i * 80}>
               <Link
                 href={`/blog/${post.id}`}
                 className="group flex flex-col sm:flex-row sm:items-center justify-between py-6 sm:py-7 border-b border-ink-100 gap-3 sm:gap-6"

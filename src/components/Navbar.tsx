@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { getAssetPath } from "@/lib/assets";
 
 const navLinks = [
@@ -15,9 +15,24 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // Small delay so navbar slides in on load
+    const t = setTimeout(() => setVisible(true), 100);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 24);
+
+      // Scroll progress bar
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docHeight > 0 ? (scrollY / docHeight) * 100 : 0);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -31,11 +46,28 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled
-          ? "bg-white/95 backdrop-blur-sm border-b border-ink-100"
+        style={{
+          opacity: visible ? 1 : 0,
+          transform: visible ? "translateY(0)" : "translateY(-12px)",
+          transition: "opacity 0.5s cubic-bezier(0.16,1,0.3,1), transform 0.5s cubic-bezier(0.16,1,0.3,1), background 0.3s ease, border-color 0.3s ease",
+        }}
+        className={`fixed top-0 inset-x-0 z-50 ${scrolled
+          ? "bg-white/95 backdrop-blur-sm border-b border-ink-100 shadow-[0_1px_12px_rgba(0,0,0,0.04)]"
           : "bg-transparent"
           }`}
       >
+        {/* Scroll progress bar */}
+        <div
+          className="absolute bottom-0 left-0 h-[2px] rounded-full"
+          style={{
+            width: `${progress}%`,
+            background: "linear-gradient(90deg, var(--accent-red), var(--accent-blue))",
+            transition: "width 0.1s linear",
+            opacity: scrolled ? 1 : 0,
+          }}
+          aria-hidden="true"
+        />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
 
           {/* Logo */}
@@ -44,13 +76,19 @@ export default function Navbar() {
             className="flex items-center group"
             aria-label="Alan Joy Wilson — home"
           >
-            <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-ink-200 group-hover:border-ink-400 transition-colors duration-200 shadow-sm flex-shrink-0">
+            <div
+              className="w-10 h-10 rounded-full overflow-hidden border-2 border-ink-200 transition-all duration-300 shadow-sm flex-shrink-0"
+              style={{
+                borderColor: scrolled ? undefined : "rgba(255,255,255,0.3)",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+              }}
+            >
               <Image
                 src={getAssetPath("/images/logo.jpg")}
                 alt="Alan Logo"
                 width={40}
                 height={40}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                 priority
               />
             </div>
@@ -58,8 +96,17 @@ export default function Navbar() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-8 lg:gap-12 ml-auto" aria-label="Primary navigation">
-            {navLinks.map((link) => (
-              <Link key={link.name} href={link.href} className="nav-link">
+            {navLinks.map((link, i) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className="nav-link"
+                style={{
+                  opacity: visible ? 1 : 0,
+                  transform: visible ? "translateY(0)" : "translateY(-6px)",
+                  transition: `opacity 0.4s ease ${100 + i * 60}ms, transform 0.4s cubic-bezier(0.16,1,0.3,1) ${100 + i * 60}ms, color 0.15s ease`,
+                }}
+              >
                 {link.name}
               </Link>
             ))}
@@ -90,6 +137,7 @@ export default function Navbar() {
 
       {/* Mobile overlay */}
       <div
+        data-lenis-prevent
         className={`fixed inset-0 z-40 bg-white flex flex-col transition-all duration-300 ease-spring md:hidden ${menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
           }`}
       >
@@ -103,7 +151,7 @@ export default function Navbar() {
               style={{
                 transform: menuOpen ? "translateX(0)" : "translateX(-12px)",
                 transition: menuOpen
-                  ? `transform 0.3s ${i * 50}ms cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease`
+                  ? `transform 0.3s ${i * 60}ms cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease`
                   : "transform 0.3s 0ms cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease",
               }}
             >

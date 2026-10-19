@@ -2,21 +2,31 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Github, Linkedin, ArrowRight, Download } from "lucide-react";
 import { getAssetPath } from "@/lib/assets";
+import { useScroll, useTransform, motion } from "framer-motion";
 
 const TECH_STACK = [
-  "Python",
   "React",
   "Next.js",
   "Node.js",
+  "Python",
+  "Django",
   "MongoDB",
   "React Native",
 ];
 
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
 
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 60);
@@ -24,7 +34,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative flex flex-col justify-center bg-white overflow-hidden min-h-screen">
+    <section ref={sectionRef} className="relative flex flex-col justify-center bg-white overflow-hidden min-h-screen">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-8 pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 md:pb-24 w-full">
 
         {/* Two-column layout: Text left, Portrait right */}
@@ -183,16 +193,24 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right: Portrait as primary visual */}
-          <div
+          {/* Right: Portrait with parallax */}
+          <motion.div
             className="relative flex justify-center lg:justify-center items-center"
-            style={{
-              opacity: mounted ? 1 : 0,
-              transform: mounted ? "translateY(0)" : "translateX(20px)",
-              transition: "opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-              transitionDelay: "200ms",
-            }}
+            style={{ y: portraitY, scale: portraitScale }}
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: mounted ? 1 : 0, x: mounted ? 0 : 24 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
           >
+            {/* Animated glow ring */}
+            <div
+              className="absolute inset-0 rounded-full pointer-events-none hidden sm:block"
+              style={{
+                background: "radial-gradient(circle, rgba(27,58,107,0.08) 0%, transparent 70%)",
+                animation: "pulseRing 4s ease-in-out infinite",
+                transform: "scale(1.3)",
+              }}
+              aria-hidden="true"
+            />
             <div className="relative aspect-square w-[200px] sm:w-[260px] md:w-[300px] lg:w-[340px] xl:w-[380px] rounded-full bg-gradient-to-br from-ink-100 to-ink-200 shadow-xl border-4 sm:border-[6px] md:border-8 border-white flex-shrink-0">
               <div className="absolute inset-0 rounded-full overflow-hidden">
                 <Image
@@ -207,14 +225,14 @@ export default function Hero() {
               </div>
               {/* Invisible overlay for drag protection */}
               <div className="absolute inset-0 z-10 bg-transparent rounded-full" />
-              {/* Subtle expanding outline ring — desktop only */}
+              {/* Accent ring */}
               <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[220px] sm:w-[280px] md:w-[320px] lg:w-[360px] xl:w-[400px] aspect-square rounded-full border pointer-events-none opacity-0 hover:opacity-100 hover:scale-[1.03] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hidden sm:block"
-                style={{ borderColor: "rgba(27,58,107,0.15)" }}
+                className="absolute -inset-3 rounded-full border pointer-events-none hidden sm:block"
+                style={{ borderColor: "rgba(27,58,107,0.08)", animation: "pulseRing 3s ease-in-out infinite 1s" }}
                 aria-hidden="true"
               />
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </div>

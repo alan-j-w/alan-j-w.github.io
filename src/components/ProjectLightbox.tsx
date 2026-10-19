@@ -67,6 +67,7 @@ export default function ProjectLightbox({
           transition={{ duration: 0.2 }}
           className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 md:p-6 bg-ink-950/80 backdrop-blur-md"
           onClick={onClose}
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label={`${title} preview`}

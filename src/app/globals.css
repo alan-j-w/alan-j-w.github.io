@@ -34,15 +34,35 @@ html {
   text-size-adjust: 100%;
 }
 
+/* Lenis smooth scrolling rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
 body {
   background-color: #ffffff;
   color: var(--text-primary);
   min-height: 100vh;
   min-height: 100dvh; /* Dynamic viewport height for mobile browsers */
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
-  overflow-x: hidden; /* Prevent horizontal scroll on mobile */
-  /* Prevent pull-to-refresh on mobile */
-  overscroll-behavior-y: none;
+  /* Prevent horizontal swipe bounce on mobile */
+  overscroll-behavior-x: none;
 }
 
 /* Ensure no horizontal overflow on any ancestor */
@@ -269,3 +289,15 @@ img, video, svg {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(1.15);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.8;
+  }
+}
+
