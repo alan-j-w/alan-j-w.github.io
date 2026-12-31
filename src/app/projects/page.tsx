@@ -86,6 +86,19 @@ const allProjects = [
         link: null,
         github: "https://github.com/alan-j-w/Airohunt",
     },
+    {
+        index: "07",
+        title: "Hisdom Builders",
+        role: "Web Developer",
+        date: "January 2027",
+        previewImage: getAssetPath("/images/hisdom-preview.jpg"),
+        description:
+            "Business landing page for Hisdom Builders, a residential, commercial, and structural construction company. Designed with an architectural blueprint aesthetic, clear service presentation, and project inquiry pathways.",
+        outcome: "Delivered a responsive production website at hisdom.in showcasing engineering services and project inquiries.",
+        tech: ["Next.js", "React", "Tailwind CSS", "Responsive Design"],
+        link: "https://hisdom.in",
+        github: null,
+    },
 ];
 
 const ProjectCard = ({ project, i }: { project: any; i: number }) => {
@@ -243,15 +256,17 @@ const ProjectCard = ({ project, i }: { project: any; i: number }) => {
                                     </AnimatePresence>
                                 </div>
                             )}
-                            <a
-                                href={project.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-400 hover:text-ink-700 transition-colors duration-150 active:scale-95"
-                            >
-                                <Github size={14} />
-                                Source
-                            </a>
+                            {project.github && (
+                                <a
+                                    href={project.github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-400 hover:text-ink-700 transition-colors duration-150 active:scale-95"
+                                >
+                                    <Github size={14} />
+                                    Source
+                                </a>
+                            )}
                         </div>
                     </div>
                 </div>
